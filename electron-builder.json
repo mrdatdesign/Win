@@ -1,0 +1,26 @@
+{
+  "appId": "com.winweb11.desktop",
+  "productName": "WinWeb 11",
+  "asar": false,
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-server/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "WinWeb11-Portable.exe"
+  },
+  "portable": {
+    "artifactName": "WinWeb11-Portable.exe"
+  }
+}

@@ -1,0 +1,37 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron packager
+        run: npm install --no-save electron electron-builder
+
+      - name: Build frontend and standalone server
+        run: npm run build && npm run build:server
+
+      - name: Package single portable EXE
+        run: npx electron-builder --win portable --x64 --config electron-builder.json
+
+      - name: Upload WinWeb11-Portable.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinWeb11-Portable-exe
+          path: release/WinWeb11-Portable.exe
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+{
+  "name": "WinWeb 11",
+  "description": "Trình giả lập hệ điều hành Windows trên web với kết nối mạng thực, trình duyệt web và bộ chạy/phân tích file .EXE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
