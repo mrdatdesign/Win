@@ -8,26 +8,35 @@ on:
 jobs:
   build-win:
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Install Electron packager
-        run: npm install --no-save electron electron-builder
+        run: npm install --no-save --legacy-peer-deps electron electron-builder
 
-      - name: Build frontend and standalone server
-        run: npm run build && npm run build:server
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build standalone server
+        run: npm run build:server
 
       - name: Package single portable EXE
-        run: npx electron-builder --win portable --x64 --config electron-builder.json
+        shell: bash
+        run: |
+          ELECTRON_VER=$(node -p "require('./node_modules/electron/package.json').version")
+          echo "Packaging with Electron $ELECTRON_VER"
+          npx electron-builder --win portable --x64 --config electron-builder.json -c.electronVersion="$ELECTRON_VER"
 
       - name: Upload WinWeb11-Portable.exe
         uses: actions/upload-artifact@v4
