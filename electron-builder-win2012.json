@@ -1,0 +1,30 @@
+{
+  "appId": "com.winweb11.desktop.server2012",
+  "productName": "WinWeb 11 Server 2012",
+  "asar": false,
+  "extraMetadata": {
+    "main": "electron/main-win2012.cjs"
+  },
+  "directories": {
+    "output": "release-win2012"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-server/server-legacy.mjs",
+    "electron/main-win2012.cjs",
+    "package.json"
+  ],
+  "win": {
+    "signAndEditExecutable": false,
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "WinWeb11-Server2012-Portable.exe"
+  },
+  "portable": {
+    "artifactName": "WinWeb11-Server2012-Portable.exe"
+  }
+}

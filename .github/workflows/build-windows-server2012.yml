@@ -1,0 +1,45 @@
+name: Build Windows Server 2012 EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-win2012:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Install Electron 22 (last version for Server 2012)
+        run: npm install --no-save --legacy-peer-deps electron@22.3.27 electron-builder@24.13.3
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build Node 16 legacy server
+        run: npm run build:server:legacy
+
+      - name: Package Server 2012 portable EXE
+        shell: bash
+        run: |
+          echo "Packaging Windows Server 2012 edition with Electron 22.3.27"
+          npx electron-builder --win portable --x64 --config electron-builder-win2012.json -c.electronVersion="22.3.27"
+
+      - name: Upload WinWeb11-Server2012-Portable.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinWeb11-Server2012-Portable-exe
+          path: release-win2012/WinWeb11-Server2012-Portable.exe
+          if-no-files-found: error
